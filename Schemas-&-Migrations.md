@@ -97,6 +97,8 @@ export default <
 };
 ```
 
+The above migration is one of the more simple ones where the format of the `resident.carer.liveInStartDate` changed from being an object to a string value.
+
 5. you'll need to follow a similar process to step 3 but in the `migrations/data/index.ts` file.
 
 This file may also be useful
