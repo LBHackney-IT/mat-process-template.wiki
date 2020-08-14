@@ -7,7 +7,7 @@ When coming from Hub, the link path should always be at the root of each applica
  e.g:
 
 - Tenancy & Household Check (THC): `https://{appBaseUrl}/thc/`
-- Introductory Tenancy Visit (ITV): `https://{appBaseUrl}/thc/`
+- Introductory Tenancy Visit (ITV): `https://{appBaseUrl}/itv/`
 - Home Check (HC): `https://{appBaseUrl}/hc/`
 
 ## Query parameters
