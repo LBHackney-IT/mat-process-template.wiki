@@ -24,7 +24,7 @@ This is the more simple than the alternative
 
 1. increment the value of the current schema version in `mat-process-{appName}/storage/databaseSchemaVersion.ts`
 2. create a new file in the relevant directory, for example `./storage/migrations/process/from{x}.ts` where you update the relevant store
-  
+
 Below is an example from the THC project. It adds a new `tenantsPresent` table in the process IndexDB store.
 
 ```js
@@ -39,9 +39,8 @@ export default (upgrade: Upgrade<ProcessDatabaseSchema["schema"]>): void => {
 
 3. you also need to modify the `index.ts` file in that directory like so:
 
-```js
+```ts
 // e.g mat-process-thc/storage/migrations/schema/process/index.ts
-// This would put
 import { Upgrade } from "remultiform/database";
 import ProcessDatabaseSchema from "../../../ProcessDatabaseSchema";
 import from0 from "./from0";
@@ -57,14 +56,48 @@ export default {
     | ((upgrade: Upgrade<ProcessDatabaseSchema["schema"]>) => void)
     | undefined;
 };
-
 ```
+
+This would mean that the `databaseSchemaVersion` value should be `3`
 
 ### If you are modifying an existing item in the schema
 
-1. increment the value of the current schema version in `mat-process-{appName}/storage/databaseSchemaVersion.ts`
+Maybe you are no longer using a particular property or need to rename something. Either way, if data has previously been submitted using that schema, your app will still be referencing it from the old IndexDB location, so you will need to migrate the data's location in the IndexDB so that old data is migrated to the correct location.
 
-## Migrations
+Follow steps 1-3 from above as well as the following steps:
 
-This may be useful
+4. in the `./storage/migrations/data/from{x}.ts` where `x` is the previous `databaseSchemaVersion` value before you updated it.
+
+```ts
+// e.g. mat-process-thc/storage/migrations/data/from12.ts
+// https://github.com/LBHackney-IT/mat-process-thc/blob/9178add3c27bb631f4039aee276504c650268a61/storage/migrations/data/from12.ts
+export default <
+  T extends {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    [s: string]: any;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    residents: { [s: string]: { carer: any } };
+  }
+>(
+  processData: T
+): T => {
+  for (const resident of Object.values(processData.residents)) {
+    if (resident.carer.liveInStartDate) {
+      const { month, year } = resident.carer.liveInStartDate as {
+        month?: number;
+        year?: number;
+      };
+      resident.carer.liveInStartDate = [
+        month === undefined ? `month: ${month}` : "",
+        year === undefined ? `year: ${year}` : "",
+      ].join(" / ");
+    }
+  }
+  return processData;
+};
+```
+
+5. you'll need to follow a similar process to step 3 but in the `migrations/data/index.ts` file.
+
+This file may also be useful
 https://github.com/LBHackney-IT/mat-process-template/blob/master/storage/migrations/data/migrateData.ts
