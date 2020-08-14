@@ -49,7 +49,7 @@ Once the app has loaded, the user has to proceed by clicking the call-to-action 
 
 ---
 
-It is worth noting that if you tried to visit the app without going to the root path (e.g. `/thc`) with all the query params, the app won't initialise properly and the likelihood for errors is high.
+> It is worth noting that if you tried to visit the app without going to the root path (e.g. `/thc`) with all the query params, the app won't initialise properly and the likelihood for errors is high.
 
 
 ## Local development
