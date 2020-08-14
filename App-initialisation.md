@@ -46,3 +46,12 @@ Everything related to IndexDB is managed by [remultiform](https://github.com/LBH
 ## 4. App loaded
 
 Once the app has loaded, the user has to proceed by clicking the call-to-action at the bottom of the page. Depending on the `processStage` the app will redirect to one of 4 pages. Most of the time it will be `processStage` will be `0` (which is in progress) so it will redirect to the "outside the property" page in the previsist section.
+
+---
+
+It is worth noting that if you tried to visit the app without going to the root path (e.g. `/thc`) with all the query params, the app won't initialise properly and the likelihood for errors is high.
+
+
+## Local development
+
+When developing locally, those query params are not needed because those values are stored in an environment variables file `.env`.
