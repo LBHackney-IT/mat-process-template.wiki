@@ -19,7 +19,7 @@ Each app needs 5 specific query params to be passed to it in order for the app t
 - `processApiJwt`: This does not seem to be used for anything in the app. It might have been used in the past as authorisation when calling the Process API.
 - `matApiJwt`: Used as authorisation when calling the MaT API
 - `data`: 
-- `processStage`: `<number>` one of `0`,`1`,`2` or `3`
+- `processStage`: `<number>` one of `0`,`1`,`2` or `3`. Find out more [here](https://github.com/LBHackney-IT/mat-process-template/wiki/Process-stages)
 
 #### Example valid query parameters
 
